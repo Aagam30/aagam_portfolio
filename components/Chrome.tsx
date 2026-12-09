@@ -39,7 +39,7 @@ export function Effects(){
   useEffect(()=>{
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target)}}),{threshold:.06});
-    document.querySelectorAll('.section-heading,.project-front,.timeline article').forEach(e=>{e.classList.add('reveal');observer.observe(e)});
+    document.querySelectorAll('.section-heading,.project-front,.timeline article,.about figure').forEach(e=>{e.classList.add('reveal');observer.observe(e)});
     const move=(e:PointerEvent)=>{if(!cursor.current||e.pointerType!=='mouse'||reduced.matches)return;const target=(e.target as HTMLElement).closest<HTMLElement>('a,button,summary');cursor.current.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';cursor.current.classList.toggle('visible',Boolean(target));if(target?.classList.contains('magnetic')){const r=target.getBoundingClientRect();target.style.setProperty('--mx',(e.clientX-r.left-r.width/2)*.055+'px');target.style.setProperty('--my',(e.clientY-r.top-r.height/2)*.09+'px');}};
     const out=(e:PointerEvent)=>{(e.target as HTMLElement)?.closest?.('.magnetic')?.removeAttribute('style');cursor.current?.classList.remove('visible');};
     window.addEventListener('pointermove',move,{passive:true});window.addEventListener('pointerout',out,{passive:true});return ()=>{observer.disconnect();window.removeEventListener('pointermove',move);window.removeEventListener('pointerout',out);};

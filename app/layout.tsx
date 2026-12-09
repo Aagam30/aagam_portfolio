@@ -5,6 +5,7 @@ import '@fontsource/barlow-condensed/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource-variable/inter/wght.css';
 import './globals.css';
+import './exhibit.css';
 
 export const metadata: Metadata = {
   title: 'Aagam Jain — Data Systems Portfolio',
