@@ -1,0 +1,20 @@
+.underhood{position:relative;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.7vh,18px);min-height:clamp(495px,calc(100svh - 213px),835px);padding:70px clamp(18px,3.3vw,52px) 22px;background:radial-gradient(ellipse at 50% 44%,#22321a,transparent 61%),#10140f;border:1px solid #46513b}
+.underhood header>span,.hood-caption>span{color:var(--acid);font-size:.76rem;letter-spacing:.05em}
+.underhood h2{font-size:clamp(2.3rem,4vw,4.6rem);margin-top:5px}
+.hood-visual{position:relative;display:grid;place-items:center;isolation:isolate;height:clamp(135px,21vh,224px);overflow:hidden;background-image:radial-gradient(#85957b55 .8px,transparent 1px);background-size:16px 16px}
+.hood-orbit{position:absolute;width:70%;height:53%;transform:rotate(-11deg);border:1px dashed #73885a;border-radius:50%;z-index:-1}
+.contract-sheet,.report-sheet{position:absolute;box-shadow:7px 9px 0 #05080550;transition:transform .65s,opacity .6s}
+.contract-sheet{display:flex;flex-direction:column;gap:5px;width:100px;height:122px;transform:rotate(-9deg);padding:11px;color:#29301f;background:#e3e8d6;clip-path:polygon(0 0,82% 0,100% 16%,100% 100%,0 100%);font:600 .68rem var(--mono)}
+.contract-sheet i{height:2px;width:90%;background:#9eaa91}.contract-sheet i:nth-of-type(2){width:67%}
+.approval-stamp{display:flex;align-items:center;position:absolute;bottom:9px;right:5px;border:2px solid #3c6043;padding:1px 2px;color:#3c6043;font:600 .62rem var(--mono);transform:rotate(-12deg) scale(1.4);opacity:0;transition:.4s}
+.phase-1 .approval-stamp,.phase-2 .approval-stamp{opacity:1;transform:rotate(-12deg) scale(1)}
+.phase-1 .contract-sheet{transform:rotate(4deg)}.phase-2 .contract-sheet{transform:translateX(-63%) rotate(-10deg) scale(.83)}
+.report-sheet{width:120px;height:88px;background:#172218;border:1px solid #91ac6c;color:var(--acid);padding:8px;opacity:0;transform:translateX(50%) translateY(15px) scale(.8)}
+.phase-2 .report-sheet{opacity:1;transform:translateX(42%) rotate(4deg)}
+.report-sheet div{height:42px;display:flex;gap:5px;align-items:flex-end;border-bottom:1px solid #66705e}.report-sheet i{width:10px;height:var(--height);background:var(--acid);transform-origin:bottom;transform:scaleY(.1);transition:transform .65s .2s}.phase-2 .report-sheet i{transform:scaleY(1)}
+.hood-nav{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #536148}.hood-nav button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font: .82rem var(--mono);color:#d2dac8}.hood-nav button[aria-pressed=true]{color:var(--acid);background:#202c1d;box-shadow:inset 0 -2px var(--acid)}
+.hood-caption{min-height:108px}.hood-caption>span,.hood-play{display:flex;align-items:center;gap:7px}.hood-caption h3{font:600 clamp(1.9rem,2.4vw,3rem)/1.1 var(--headline);margin:6px 0}.hood-caption p{font-size:1rem;color:var(--muted);line-height:1.45}
+.hood-play{align-self:flex-start;font-size:.8rem;border-bottom:1px solid #6e7e60;padding:4px 0}
+@media(prefers-reduced-motion:no-preference){.hood-caption{animation:assemble .35s ease-out}}
+@media(max-width:760px){.underhood{min-height:0;padding-top:57px}.hood-visual{height:135px}.hood-caption{min-height:117px}}
+

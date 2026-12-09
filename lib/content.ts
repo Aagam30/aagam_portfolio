@@ -1,3 +1,5 @@
+import healthDemo from './health-demo.json';
+
 export const contact = {
   email: 'aagam8216@gmail.com',
   linkedin: 'https://linkedin.com/in/aagamjain18',
@@ -21,7 +23,7 @@ export const projects = [
     problem:'A single classification hides other possible matches. How can an educational model show several plausible results?',
     approach:'A Flask application passes symptom inputs into a Random Forest classifier. SQLite stores assessment history for the application.',
     built:'The model ranks its top five predictions across 41 classes. Visitors can review the results and previous assessments in a dashboard.',
-    planned:'',stack:['Python','Random Forest','Flask','SQLite'],repo:'https://github.com/Aagam30/Health_AI',demo:'https://health-ai-gnal.onrender.com/'}
+    planned:'',stack:['Python','Random Forest','Flask','SQLite'],repo:'https://github.com/Aagam30/Health_AI',demo:healthDemo.url}
 ] as const;
 
 export const systems = [

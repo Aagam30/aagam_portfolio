@@ -1,6 +1,7 @@
 'use client';
 import {useState} from 'react';
-import {FolderGit2, Plus, Minus, ExternalLink, Github} from 'lucide-react';
+import {FolderGit2, Plus, Minus, Github} from 'lucide-react';
+import DemoLink from './DemoLink';
 import {projects} from '../lib/content';
 import ProjectArt from './ProjectArt';
 import {referenceLinks} from '../lib/resources';
@@ -13,7 +14,7 @@ export default function Projects(){
       <div className="project-front"><ProjectArt kind={p.art}/><div className="project-copy">
         <span className="mono category">{p.type}</span><h3>{p.name}</h3><p className="project-sub">{p.subtitle}</p><p>{p.summary}</p>
         <div className="project-actions"><button onClick={()=>setOpen(open===i?null:i)} aria-expanded={open===i} aria-controls={'project-'+i} className="text-action">{open===i?'Close case study':'Explore case study'} {open===i?<Minus size={16}/>:<Plus size={16}/>}</button>
-        {p.repo&&<a href={p.repo}><Github size={15}/>Source code</a>}{p.demo&&<a href={p.demo}><ExternalLink size={15}/>Live demo</a>}{!p.repo&&<a href="#experience">Internship experience</a>}</div></div></div>
+        {p.demo ? <DemoLink repo={p.repo} demo={p.demo}/> : p.repo ? <a href={p.repo}><Github size={15}/>Source code</a> : <a href="#experience">Internship experience</a>}</div></div></div>
       <div hidden={open!==i} id={'project-'+i} className="case-details"><div><span className="mono category">{p.status}</span><h4>Problem</h4><p>{p.problem}</p><h4>Engineering approach</h4><p>{p.approach}</p></div><div><h4>Implemented</h4><p>{p.built}</p>{p.planned&&<><h4>Planned & experimental</h4><p>{p.planned}</p></>}<div className="stack">{p.stack.map(s=><a href={referenceLinks[s]} key={s}>{s}</a>)}</div></div></div>
     </article>)}</div>
   </section>;

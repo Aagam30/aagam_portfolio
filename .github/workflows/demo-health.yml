@@ -1,0 +1,39 @@
+name: Health AI demo monitor
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-demo-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: github.repository == 'Aagam30/aagam_portfolio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check the demo, retrying on failure
+        run: python3 scripts/probe_demo.py "$RUNNER_TEMP/health-ai.json"
+      - name: Publish changed status
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "$(git ls-remote --heads origin refs/heads/demo-status)" ]]; then
+            git fetch origin refs/heads/demo-status
+            git switch -C demo-status FETCH_HEAD
+          else
+            git switch --orphan demo-status
+          fi
+          cp "$RUNNER_TEMP/health-ai.json" health-ai.json
+          git add -- health-ai.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Health AI availability"
+          git push origin HEAD:refs/heads/demo-status
+
