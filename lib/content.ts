@@ -8,6 +8,11 @@ export const contact = {
 };
 
 export const projects = [
+  {name:'RecallGraph',type:'DATA ENGINEERING',subtitle:'Food recall traceability',status:'Fabric demo verified',art:'recall',summary:'Traces a historical FDA recall through lot and shipment records to affected stock and orders.',
+    problem:'When a recall arrives, a retailer needs to know which units are affected and which orders need a human to verify the evidence.',
+    approach:'A Fabric Data Factory pipeline runs PySpark in a Lakehouse. The Batch Passport links each decision to shipment evidence, and a Delta event ledger applies late corrections.',
+    built:'The synthetic demo identified 130 affected warehouse units and 5 affected customer units across 4 orders. It isolated 1 affected unit in a 4-unit split order and applied 0 extra updates on correction replay. Six historical notices were used for validation.',
+    planned:'',stack:['Microsoft Fabric','PySpark','Delta Lake','SQL','REST APIs'],repo:'https://github.com/Aagam30/RecallGraph',demo:''},
   {name:'Intelligent DataOps',type:'DATA ENGINEERING',subtitle:'Self-healing data pipeline',status:'In development',art:'lake',summary:'An experiment in making data pipelines observable, from source ingestion to incident response.',
     problem:'A failed transformation can leave downstream reports looking complete even when their data is stale. How can an operator see where a pipeline broke?',
     approach:'FabricOps Sentinel maps a route from source CSVs through Fabric Data Factory and a OneLake lakehouse to quality checks and incident handling.',
