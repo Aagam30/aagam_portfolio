@@ -100,6 +100,9 @@ h2 span{color:var(--acid)}
 .project:last-child{border-block-end:1px solid var(--line)}
 .project-front{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,86px)}
 .project-art{position:relative;overflow:hidden;background:#11170e;border:1px solid #3d4933;aspect-ratio:1.9}
+.project-art.project-dashboard{display:block;aspect-ratio:1345 / 825;background:#f2f5f3}
+.project-dashboard img{display:block;width:100%;height:auto}
+#recallgraph{scroll-margin-top:90px}
 .project-art.contract{background:#10171d;border-color:#394650}
 .project-art.health{background:#15131b;border-color:#403b49}
 .project-art>svg{width:100%;height:100%;transition:transform .45s}

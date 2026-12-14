@@ -8,11 +8,11 @@ export const contact = {
 };
 
 export const projects = [
-  {name:'RecallGraph',type:'DATA ENGINEERING',subtitle:'Food recall traceability',status:'Fabric demo verified',art:'recall',summary:'Traces a historical FDA recall through lot and shipment records to affected stock and orders.',
+  {name:'RecallGraph',type:'DATA ENGINEERING',subtitle:'Food recall traceability',status:'End-to-end Fabric run verified',art:'recall',summary:'Traced 10,008 synthetic order records and 2,010 shipment legs across eight warehouses against a real FDA recall.',
     problem:'When a recall arrives, a retailer needs to know which units are affected and which orders need a human to verify the evidence.',
-    approach:'A Fabric Data Factory pipeline runs PySpark in a Lakehouse. The Batch Passport links each decision to shipment evidence, and a Delta event ledger applies late corrections.',
-    built:'The synthetic demo identified 130 affected warehouse units and 5 affected customer units across 4 orders. It isolated 1 affected unit in a 4-unit split order and applied 0 extra updates on correction replay. Six historical notices were used for validation.',
-    planned:'',stack:['Microsoft Fabric','PySpark','Delta Lake','SQL','REST APIs'],repo:'https://github.com/Aagam30/RecallGraph',demo:''},
+    approach:'A Microsoft Fabric pipeline invokes Azure Data Factory to land openFDA JSON in OneLake, then runs a PySpark notebook. The Batch Passport connects each decision to shipment evidence, and a Delta event ledger applies late corrections.',
+    built:'The Azure Data Factory run landed 50 historical notices. For recall F-0979-2018, the dashboard showed 5,727 affected warehouse units, 3,905 affected customer units across 1,954 orders, and 402 Batch Passports flagged for manual review. Replaying the correction batch produced zero extra updates.',
+    planned:'',stack:['Azure Data Factory','Microsoft Fabric','PySpark','Delta Lake','SQL','REST APIs'],repo:'https://github.com/Aagam30/RecallGraph',demo:'',dashboard:'/recallgraph-dashboard.png'},
   {name:'Intelligent DataOps',type:'DATA ENGINEERING',subtitle:'Self-healing data pipeline',status:'In development',art:'lake',summary:'An experiment in making data pipelines observable, from source ingestion to incident response.',
     problem:'A failed transformation can leave downstream reports looking complete even when their data is stale. How can an operator see where a pipeline broke?',
     approach:'FabricOps Sentinel maps a route from source CSVs through Fabric Data Factory and a OneLake lakehouse to quality checks and incident handling.',
