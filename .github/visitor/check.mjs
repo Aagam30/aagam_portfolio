@@ -11,14 +11,17 @@ try {
   page.on('pageerror',error=>errors.push(error.message));
   const response=await page.goto(origin,{waitUntil:'domcontentloaded'});
   assert.equal(response?.status(),200,'Public homepage must return 200');
-  await page.getByRole('button',{name:'Skip intro'}).click({timeout:15000});
-  await page.locator('dialog[open]').waitFor({state:'hidden'});
-  await page.getByRole('button',{name:'Under the Hood'}).click();
+  await page.getByRole('button',{name:'Data City'}).click({timeout:15000});
+  await page.getByRole('link',{name:'Open RecallGraph case study'}).click();
+  await page.locator('#case-recall').getByText('Engineering approach').waitFor();
+  await page.getByRole('link',{name:'Aagam Jain home'}).click();
+  await page.getByRole('button',{name:'Portrait',exact:true}).click();
+  const contract=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Contract Lifecycle',exact:true})});
+  await contract.getByRole('button',{name:'Explore case study'}).click();
   for(const [step,title] of [['Submit','Capture the contract'],['Approve','Route the review'],['Report','Show the outcome']]) {
     await page.getByRole('button',{name:step,exact:true}).click();
     await page.getByRole('heading',{name:title}).waitFor();
   }
-  await page.getByRole('button',{name:'Portrait',exact:true}).click();
   await page.getByRole('button',{name:'Open navigation'}).click();
   await page.getByRole('link',{name:'About',exact:true}).click();
   assert.equal(new URL(page.url()).hash,'#about');
@@ -32,7 +35,7 @@ try {
   const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
   assert.equal(digest(downloaded),digest(original),'Downloaded resume differs from the repository PDF');
   assert.deepEqual(errors,[],'Browser runtime errors');
-  console.log('Passed: public homepage, intro skip, three workflow stages, mobile menu, portrait and resume download.');
+  console.log('Passed: public homepage, Data City, three workflow stages, mobile menu, portrait and resume download.');
 } finally {
   await browser.close();
 }

@@ -106,7 +106,19 @@ h2 span{color:var(--acid)}
 .project-art.contract{background:#10171d;border-color:#394650}
 .project-art.health{background:#15131b;border-color:#403b49}
 .project-art>svg{width:100%;height:100%;transition:transform .45s}
-.project-front:hover .project-art>svg{transform:perspective(700px) rotateY(-3deg) scale(1.035)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .project-art{transition:transform .36s ease-out,box-shadow .36s}
+  .project-front:hover .project-art{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(10px);box-shadow:0 4px 0 #3c4631,0 18px 30px #0008;transition-duration:.18s}
+  .project-art:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at var(--reflection,50%) 0%,#ecffd61c,transparent 68%);opacity:0;transition:opacity .25s}
+  .project-front:hover .project-art:after{opacity:1}
+  .project-front:hover .project-art>svg{transform:scale(1.04)}
+}
+@supports(animation-timeline:view()){
+  @media(hover:none) and (prefers-reduced-motion:no-preference){
+    .project-art{animation:art-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes art-arrive{from{transform:perspective(850px) rotateX(16deg) scale(.94)}to{transform:none}}
+  }
+}
 .diagram-caption{position:absolute;bottom:8px;left:12px;padding:1px 5px;background:#10120f;font-size:.72rem}
 .category{color:var(--acid);text-transform:uppercase}
 .project h3,.timeline h3{font:600 clamp(2.5rem,4.1vw,5rem)/1 var(--headline);letter-spacing:-.025em;margin:10px 0}
