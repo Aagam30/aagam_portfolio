@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState, type PointerEvent} from 'react';
 import Image from 'next/image';
-import {FolderGit2, Plus, Minus, Github} from 'lucide-react';
+import {FolderGit2, Plus, Minus, Github, Play} from 'lucide-react';
 import DemoLink from './DemoLink';
 import {projects} from '../lib/content';
 import ProjectArt from './ProjectArt';
@@ -48,6 +48,7 @@ export default function Projects(){
         <span className="mono category">{p.type}</span><h3>{p.name}</h3><p className="project-sub">{p.subtitle}</p><p>{p.summary}</p>
         <div className="project-actions"><button onClick={()=>toggle(i)} aria-expanded={open===i} aria-controls={'project-'+i} className="text-action">{open===i?'Close case study':'Explore case study'} {open===i?<Minus size={16}/>:<Plus size={16}/>}</button>
         {p.demo ? <DemoLink repo={p.repo} demo={p.demo}/> : p.repo ? <a href={p.repo}><Github size={15}/>Source code</a> : <a href="#experience">Internship experience</a>}
+        {'video' in p && <a href={p.video}><Play size={15}/>Watch demo video</a>}
         {'dashboard' in p && <a href={p.dashboard}>Dashboard screenshot</a>}</div></div></div>
       <div id={'case-'+p.art} tabIndex={-1} aria-label={p.name+' case study'} role="region">
         <div hidden={open!==i} id={'project-'+i} className="case-details"><div><span className="mono category">{p.status}</span><h4>Problem</h4><p>{p.problem}</p><h4>Engineering approach</h4><p>{p.approach}</p></div><div><h4>Implemented</h4><p>{p.built}</p>{p.planned&&<><h4>Planned & experimental</h4><p>{p.planned}</p></>}<div className="stack">{p.stack.map(s=><a href={referenceLinks[s]} key={s}>{s}</a>)}</div></div></div>
