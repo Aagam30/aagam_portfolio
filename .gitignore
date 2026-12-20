@@ -4,3 +4,6 @@ out/
 *.tsbuildinfo
 .sites-runtime/
 
+
+.openai/
+
