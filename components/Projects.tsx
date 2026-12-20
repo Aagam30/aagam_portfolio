@@ -7,6 +7,7 @@ import {projects} from '../lib/content';
 import ProjectArt from './ProjectArt';
 import ContractWalkthrough from './ContractWalkthrough';
 import {referenceLinks} from '../lib/resources';
+import {FeaturedCollections} from './MuseumCollections';
 
 function tiltPreview(event:PointerEvent<HTMLDivElement>){
   if(event.pointerType!=='mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -43,7 +44,7 @@ export default function Projects(){
   }
   return <section id="work" className="section wrap"><div className="section-kicker"><FolderGit2 size={16}/> PROJECT ARCHIVE</div>
     <div className="section-heading"><h2>Selected work<span>.</span></h2><p>Data infrastructure, applied AI<br/>and enterprise automation.</p></div>
-    <div className="project-list">{projects.map((p,i)=><article id={p.art==='recall'?'recallgraph':undefined} className="project" key={p.name}>
+    <FeaturedCollections/><div className="project-list">{projects.map((p,i)=><article id={p.art==='recall'?'recallgraph':undefined} className="project" key={p.name}>
       <div className="project-front" onPointerMove={tiltPreview}>{'dashboard' in p ? <a href={p.dashboard} className="project-art project-dashboard" aria-label="Open the full RecallGraph dashboard screenshot"><Image src={p.dashboard} alt="RecallGraph dashboard showing 10,008 Batch Passports, affected stock and orders, and shipment evidence" width={1345} height={825}/></a> : <ProjectArt kind={p.art}/>}<div className="project-copy">
         <span className="mono category">{p.type}</span><h3>{p.name}</h3><p className="project-sub">{p.subtitle}</p><p>{p.summary}</p>
         <div className="project-actions"><button onClick={()=>toggle(i)} aria-expanded={open===i} aria-controls={'project-'+i} className="text-action">{open===i?'Close case study':'Explore case study'} {open===i?<Minus size={16}/>:<Plus size={16}/>}</button>

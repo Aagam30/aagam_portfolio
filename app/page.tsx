@@ -5,12 +5,15 @@ import Projects from '../components/Projects';
 import Skills from '../components/Skills';
 import {Header, Effects, Sound, LocalClock} from '../components/Chrome';
 import {contact,credentials} from '../lib/content';
+import MuseumExperience from '../components/MuseumExperience';
+import {CertificateGallery} from '../components/MuseumCollections';
 
 export default function Home(){
   return <><a className="skip-link" href="#content">Skip to content</a><Header/><main id="content">
-    <section className="hero" id="index"><div className="hero-stage wrap"><div className="hero-copy">
-      <div className="hero-kicker mono"><i/> ENGINEERING PORTFOLIO</div>
-      <h1 aria-label="Not just another developer."><span aria-hidden="true"><b>NOT JUST</b></span><span aria-hidden="true"><b>ANOTHER</b></span><span aria-hidden="true" className="outline"><b>DEVELOPER<em>.</em></b></span></h1>
+    <MuseumExperience/>
+    <section className="hero" id="profile-exhibit"><span id="data-city"/><div className="hero-stage wrap"><div className="hero-copy">
+      <div className="hero-kicker mono"><i/> INTERACTIVE EXHIBIT</div>
+      <h2>The engineer<br/>behind the data<span>.</span></h2>
       <div className="hero-byline"><a href="#about">Aagam Jain</a><span/>Data &amp; AI Engineer</div>
       <p className="hero-sub">Engineering Data. Building Intelligence.<br/>Automating Possibilities.</p>
       <div className="hero-actions"><a href="#work" className="primary magnetic"><FolderOpen size={18}/>Explore work</a><a href={contact.resume} download className="secondary magnetic"><Download size={17}/>Résumé</a></div>
@@ -25,7 +28,7 @@ export default function Home(){
     <section className="experience-band" id="experience"><div className="wrap section"><div className="section-kicker"><BriefcaseBusiness size={16}/> EXPERIENCE</div><div className="section-heading"><h2>In practice<span>.</span></h2></div><div className="timeline">
     <article><div className="mono dates">MAY — JUN 2026</div><div><span className="category mono">DATA INTERN · NOIDA</span><h3><a className="inline-source" href="https://ifi.tech/">IFI Tech Solutions Ltd.</a></h3><p>I connected contract metadata and documents across Azure SQL, Dataverse and SharePoint. Power Automate kept approvals moving, and Power BI made the workflow visible to the team.</p></div></article>
     <article><div className="mono dates">JUN — JUL 2025</div><div><span className="category mono">AI AZURE INTERN · REMOTE</span><h3><a className="inline-source" href="https://edunetfoundation.org/">Edunet Foundation</a></h3><p>I built Python and SQL pipelines for retail data in Azure, shaped reporting-ready datasets and created Power BI dashboards to explore business performance.</p></div></article></div></div></section>
-    <section id="credentials" className="wrap section"><div className="section-kicker"><Award size={16}/> CREDENTIAL ARCHIVE</div><div className="section-heading"><h2>Proof of work<span>.</span></h2></div><div className="credentials">{credentials.map(([issuer,title,code,detail])=><details key={title}><summary><span className="mono issuer">{issuer}</span><strong>{title}</strong><span className="mono cert-code">{code}</span><Plus size={18}/></summary><p>{detail} <a className="inline-source" href={issuerLinks[code]}>{issuer==='Microsoft'?'Exam guide':issuer+' training'}</a></p></details>)}</div></section>
+    <section id="credentials" className="wrap section"><div className="section-kicker"><Award size={16}/> CREDENTIAL GALLERY</div><div className="section-heading"><h2>Proof of work<span>.</span></h2><p>Professional certifications, technical training and practical simulations.</p></div><CertificateGallery/><details className="cert-evidence"><summary>Exam and accreditation details <Plus size={18}/></summary><div className="credentials">{credentials.map(([issuer,title,code,detail])=><details key={title}><summary><span className="mono issuer">{issuer}</span><strong>{title}</strong><span className="mono cert-code">{code}</span><Plus size={18}/></summary><p>{detail} <a className="inline-source" href={issuerLinks[code]}>{issuer==='Microsoft'?'Exam guide':issuer+' training'}</a></p></details>)}</div></details></section>
     <section className="contact-band" id="contact"><div className="wrap section"><div className="section-kicker"><Terminal size={16}/> CONTACT</div><div className="contact-grid"><div><p className="contact-lead">Have an interesting problem?</p><h2>Let’s engineer<br/>a solution<span>.</span></h2></div><div className="contact-links"><a className="primary magnetic" href={'mailto:'+contact.email}><Mail size={17}/> {contact.email}</a><div><a href={contact.linkedin}><Linkedin size={16}/>LinkedIn</a><a href={contact.github}><Github size={16}/>GitHub</a><a download href={contact.resume}><Download size={16}/>Résumé</a></div></div></div></div></section>
   </main><footer className="wrap"><a href="#index" className="footer-name"><img src="/monogram.svg" alt="" width="26" height="26"/> AAGAM JAIN</a><Sound/><a className="mono" href="#index">BACK TO TOP</a></footer><Effects/></>;
 }

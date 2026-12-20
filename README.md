@@ -2,11 +2,11 @@
 
 [Live portfolio](https://aagamportfolio.vercel.app/) · [Data City](https://aagamportfolio.vercel.app/#data-city) · [Résumé](https://aagamportfolio.vercel.app/Aagam-Jain-Resume.pdf)
 
-An interactive portfolio showcasing data engineering projects, internship experience and certifications. Data City presents a navigable animated city of projects, and the portrait animates with a custom particle renderer.
+An interactive digital museum showcasing data engineering projects, internship experience and certifications. A Three.js gallery provides a scroll-controlled tour across the entrance, project room and credential room. Data City and the custom particle portrait remain accessible as exhibits.
 
 ## Stack
 
-Next.js, React, TypeScript, Canvas and CSS. The site exports static assets for deployment on Vercel.
+Next.js, React, TypeScript, Three.js, Canvas and CSS. The site exports static assets for deployment on Vercel.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ Open http://localhost:3000. Use `npm run build` to create the static export in `
 
 ## Source
 
-- `components/` — interactive city, portrait, case studies and workflow walkthrough
+- `components/` — 3D museum, interactive city, portrait, case studies and workflow walkthrough
 - `lib/` — project and profile content
 - `app/` — pages, styles and metadata
 - `public/` — images, dashboard preview and résumé

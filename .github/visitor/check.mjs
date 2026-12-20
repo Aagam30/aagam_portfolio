@@ -16,7 +16,7 @@ try {
   await page.locator('#case-recall').getByText('Engineering approach').waitFor();
   await page.getByRole('link',{name:'Aagam Jain home'}).click();
   await page.getByRole('button',{name:'Portrait',exact:true}).click();
-  const contract=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Contract Lifecycle',exact:true})});
+  const contract=page.getByRole('article').filter({has:page.getByRole('heading',{name:'ContractHub',exact:true})});
   await contract.getByRole('button',{name:'Explore case study'}).click();
   for(const [step,title] of [['Submit','Capture the contract'],['Approve','Route the review'],['Report','Show the outcome']]) {
     await page.getByRole('button',{name:step,exact:true}).click();
