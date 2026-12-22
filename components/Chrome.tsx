@@ -1,7 +1,7 @@
 'use client';
 import {useState,useEffect,useRef} from 'react';
-import {Menu, X, Mail, AudioLines, VolumeX} from 'lucide-react';
-const links=[['Museum','index'],['Work','work'],['About','about'],['Credentials','credentials']];
+import {Menu, X, Download, AudioLines, VolumeX} from 'lucide-react';
+const links=[['Work','work'],['Experience','experience'],['Credentials','credentials'],['Contact','contact']];
 export function Header(){
   const [menu,setMenu]=useState(false),[active,setActive]=useState('index');
   const toggle=useRef<HTMLButtonElement>(null);
@@ -12,8 +12,8 @@ export function Header(){
   useEffect(()=>{const esc=(e:KeyboardEvent)=>{if(menu&&e.key==='Escape'){setMenu(false);toggle.current?.focus();}};window.addEventListener('keydown',esc);return ()=>window.removeEventListener('keydown',esc);},[menu]);
   return <header className="mast"><div className="mast-inner wrap"><a href="#index" className="brand" aria-label="Aagam Jain home" onClick={()=>setMenu(false)}><img src="/monogram.svg" width="38" height="38" alt=""/><strong>AAGAM JAIN<span>.</span></strong></a>
     <nav aria-label="Main navigation" className={menu?'main-nav shown':'main-nav'} id="navigation">{links.map(([name,id])=><a key={id} href={'#'+id} aria-current={active===id?'location':undefined} className={active===id?'current':''} onClick={()=>setMenu(false)}>{name}</a>)}
-    {menu&&<><a href="#experience" onClick={()=>setMenu(false)}>Experience</a><a href="#systems" onClick={()=>setMenu(false)}>Systems</a></>}</nav>
-    <div className="head-actions"><a className="contact-nav" href="#contact" onClick={()=>setMenu(false)}><Mail size={15}/>Get in touch</a><button ref={toggle} className="menu-btn" aria-expanded={menu} aria-controls="navigation" aria-label={menu?'Close navigation':'Open navigation'} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
+    {menu&&<><a href="#about" onClick={()=>setMenu(false)}>About</a><a href="#systems" onClick={()=>setMenu(false)}>Systems</a></>}</nav>
+    <div className="head-actions"><a className="contact-nav" href="/Aagam-Jain-Resume.pdf" download onClick={()=>setMenu(false)}><Download size={15}/>Résumé</a><button ref={toggle} className="menu-btn" aria-expanded={menu} aria-controls="navigation" aria-label={menu?'Close navigation':'Open navigation'} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
 }
 
 export function LocalClock(){

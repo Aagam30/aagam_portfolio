@@ -7,7 +7,8 @@ import '@fontsource-variable/inter/wght.css';
 import './globals.css';
 import './exhibit.css';
 import './underhood.css';
-import './museum.css';
+import './collections.css';
+import './cinematic.css';
 
 export const metadata: Metadata = {
   title: 'Aagam Jain — Data Systems Portfolio',

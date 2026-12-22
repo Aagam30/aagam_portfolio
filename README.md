@@ -2,7 +2,7 @@
 
 [Live portfolio](https://aagamportfolio.vercel.app/) · [Data City](https://aagamportfolio.vercel.app/#data-city) · [Résumé](https://aagamportfolio.vercel.app/Aagam-Jain-Resume.pdf)
 
-An interactive digital museum showcasing data engineering projects, internship experience and certifications. A Three.js gallery provides a scroll-controlled tour across the entrance, project room and credential room. Data City and the custom particle portrait remain accessible as exhibits.
+A cinematic data-universe portfolio showcasing data engineering projects, internship experience and certifications. An interactive Three.js scene introduces the engineer, followed by Data City, project case studies, a technology map and credentials.
 
 ## Stack
 
@@ -19,7 +19,7 @@ Open http://localhost:3000. Use `npm run build` to create the static export in `
 
 ## Source
 
-- `components/` — 3D museum, interactive city, portrait, case studies and workflow walkthrough
+- `components/` — cinematic 3D introduction, interactive city, technology map, case studies and workflow walkthrough
 - `lib/` — project and profile content
 - `app/` — pages, styles and metadata
 - `public/` — images, dashboard preview and résumé
