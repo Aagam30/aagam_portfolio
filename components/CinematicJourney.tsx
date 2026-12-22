@@ -147,16 +147,18 @@ function Universe({paused}: {paused: boolean}) {
 function PortraitIntro({paused, replay}: {paused: boolean; replay: number}) {
   const image = useRef<HTMLImageElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     const photo = image.current;
     const el = canvas.current;
     const ctx = el?.getContext('2d');
-    if (!photo || !el || !ctx || paused || matchMedia('(prefers-reduced-motion: reduce)').matches || (replay === 0 && location.hash && location.hash !== '#index')) {
-      setPlaying(false);
+    if (!photo || !el || !ctx || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setReady(false);
       return;
     }
+    const skipIntro = paused || (replay === 0 && location.hash && location.hash !== '#index');
     let disposed = false, raf = 0, start = 0, width = 0, height = 0;
+    let finished = Boolean(skipIntro);
     let draw: ReturnType<typeof makePortrait>;
     const measure = () => {
       width = el.clientWidth;
@@ -165,6 +167,7 @@ function PortraitIntro({paused, replay}: {paused: boolean; replay: number}) {
       el.width = Math.round(width * ratio);
       el.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      if (finished) renderPortrait(2.05, 1);
     };
     const size = new ResizeObserver(measure);
     measure();
@@ -172,29 +175,34 @@ function PortraitIntro({paused, replay}: {paused: boolean; replay: number}) {
     const visibility = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || !draw || disposed) return;
       visibility.disconnect();
-      setPlaying(true);
-      raf = requestAnimationFrame(frame);
+      renderPortrait(finished ? 2.05 : 0, finished ? 1 : 0);
+      setReady(true);
+      if (!finished) raf = requestAnimationFrame(frame);
     }, {threshold: .18});
+    function renderPortrait(time: number, reveal: number) {
+      if (!draw || !width || !height) return;
+      draw(ctx!, width, height, {time, reveal, yaw:0, pitch:0, cursorX:-999, cursorY:-999, force:0});
+    }
     function frame(now: number) {
       if (disposed || !draw || !width || !height) return;
       if (!start) start = now;
       const elapsed = (now - start) / 1000;
       const reveal = Math.min(1, elapsed / 1.75);
-      draw(ctx!, width, height, {time:elapsed, reveal, yaw:0, pitch:0, cursorX:-999, cursorY:-999, force:0});
+      renderPortrait(elapsed, reveal);
       if (elapsed < 2.05) raf = requestAnimationFrame(frame);
-      else setPlaying(false);
+      else finished = true;
     }
     photo.decode().then(() => {
       if (disposed || !width || !height) return;
       draw = makePortrait(photo);
       if (!draw) return;
       visibility.observe(el);
-    }).catch(() => setPlaying(false));
+    }).catch(() => setReady(false));
     return () => {disposed = true; cancelAnimationFrame(raf); size.disconnect(); visibility.disconnect();};
   }, [paused, replay]);
-  return <figure className={'cinematic-portrait'+(playing?' portrait-intro-playing':'')}>
+  return <figure className={'cinematic-portrait'+(ready?' portrait-ready':'')}>
     <div className="portrait-orbit" aria-hidden="true"/>
-    <img ref={image} src="/aagam-studio.webp" alt="Aagam Jain in a black shirt and jeans" width="960" height="1200" fetchPriority="high"/>
+    <img ref={image} src="/aagam-studio.webp" alt="Aagam Jain in a black shirt" width="960" height="1200" fetchPriority="high"/>
     <canvas ref={canvas} className="portrait-intro" aria-hidden="true"/>
     <div className="portrait-edge" aria-hidden="true"/>
   </figure>;
