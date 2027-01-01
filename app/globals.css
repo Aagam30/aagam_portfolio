@@ -179,7 +179,8 @@ details[open] summary svg{transform:rotate(45deg)}
 .contact-grid h2{font-size:clamp(4rem,7.7vw,9rem)}
 .contact-links>div{justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:17px}
 .contact-links>div a,.footer-name{gap:7px;font-size:.85rem}
-footer{justify-content:space-between;gap:16px;padding-block:21px}
+footer{justify-content:space-between;gap:16px;padding-block:21px;flex-wrap:wrap}
+.visit-notice{flex-basis:100%;font-size:.78rem;line-height:1.5;text-align:center;opacity:.78;margin:0}
 .sound{font-size:.75rem;color:var(--muted)}
 .cursor-ring{position:fixed;left:0;top:0;z-index:20;pointer-events:none}
 .cursor-ring:after{content:'';display:block;margin:-9px;opacity:0;width:18px;height:18px;border:1px solid #d2f48d99;border-radius:50%;transition:opacity .15s}

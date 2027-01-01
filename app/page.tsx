@@ -3,6 +3,7 @@ import CinematicJourney from '../components/CinematicJourney';
 import {issuerLinks} from '../lib/resources';
 import Projects from '../components/Projects';
 import Skills from '../components/Skills';
+import VisitAlerts from '../components/VisitAlerts';
 import {Header, Effects, Sound, LocalClock} from '../components/Chrome';
 import {contact,credentials} from '../lib/content';
 
@@ -21,5 +22,5 @@ export default function Home(){
     <article><div className="mono dates">JUN — JUL 2025</div><div><span className="category mono">AI AZURE INTERN · REMOTE</span><h3><a className="inline-source" href="https://edunetfoundation.org/">Edunet Foundation</a></h3><p>I built Python and SQL pipelines for retail data in Azure, shaped reporting-ready datasets and created Power BI dashboards to explore business performance.</p></div></article></div></div></section>
     <section id="credentials" className="wrap section"><div className="section-kicker"><Award size={16}/> CREDENTIALS</div><div className="section-heading"><h2>Proof of work<span>.</span></h2><p>Professional certifications, technical training and practical simulations.</p></div><CertificateGallery/><details className="cert-evidence"><summary>Exam and accreditation details <Plus size={18}/></summary><div className="credentials">{credentials.map(([issuer,title,code,detail])=><details key={title}><summary><span className="mono issuer">{issuer}</span><strong>{title}</strong><span className="mono cert-code">{code}</span><Plus size={18}/></summary><p>{detail} <a className="inline-source" href={issuerLinks[code]}>{issuer==='Microsoft'?'Exam guide':issuer+' training'}</a></p></details>)}</div></details></section>
     <section className="contact-band" id="contact"><div className="wrap section"><div className="section-kicker"><Terminal size={16}/> CONTACT</div><div className="contact-grid"><div><p className="contact-lead">Have an interesting problem?</p><h2>Let’s engineer<br/>a solution<span>.</span></h2></div><div className="contact-links"><a className="primary magnetic" href={'mailto:'+contact.email}><Mail size={17}/> {contact.email}</a><div><a href={contact.linkedin}><Linkedin size={16}/>LinkedIn</a><a href={contact.github}><Github size={16}/>GitHub</a><a download href={contact.resume}><Download size={16}/>Résumé</a></div></div></div></div></section>
-  </main><footer className="wrap"><a href="#index" className="footer-name"><img src="/monogram.svg" alt="" width="26" height="26"/> AAGAM JAIN</a><Sound/><a className="mono" href="#index">BACK TO TOP</a></footer><Effects/></>;
+  </main><footer className="wrap"><a href="#index" className="footer-name"><img src="/monogram.svg" alt="" width="26" height="26"/> AAGAM JAIN</a><Sound/><a className="mono" href="#index">BACK TO TOP</a><VisitAlerts/></footer><Effects/></>;
 }
